@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>PsyOps</AssemblyName>
+    <RootNamespace>PsyOps</RootNamespace>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <!-- Listed one by one: the order of the files is part of a reproducible build. -->
+  <ItemGroup>
+    <Compile Include="AssemblyInfo.cs" />
+    <Compile Include="AnchorChainEntry.cs" />
+    <Compile Include="Logic.cs" />
+    <Compile Include="U.cs" />
+    <Compile Include="NUi.cs" />
+    <Compile Include="MediaReader.cs" />
+    <Compile Include="Music.cs" />
+    <Compile Include="Air.cs" />
+    <Compile Include="Menu.cs" />
+    <Compile Include="SongWindow.cs" />
+    <Compile Include="Fear.cs" />
+    <Compile Include="Figures.cs" />
+    <Compile Include="Surfers.cs" />
+    <Compile Include="Plugin.cs" />
+    <Compile Include="Runner.cs" />
+  </ItemGroup>
+</Project>
