@@ -3,8 +3,8 @@
 Psychological warfare for the helicopters of Sea Power: loudspeakers that play *Ride of the Valkyries*, or any song you choose, and unsettle exposed enemy crews. And two surfers.
 
 - **Steam Workshop:** not published yet
-- **Version:** 0.1.0 (not yet tested in the game)
-- **Requires:** Anchor Chain, and a helicopter with loudspeakers (the UH-1H of *Charlie Don't Surf*)
+- **Version:** 1.0.0
+- **Requires:** Keel (or Anchor Chain), and a helicopter with loudspeakers, such as the UH-1H of *Charlie Don't Surf*
 - **Manual:** [docs/MANUAL.md](docs/MANUAL.md)
 
 This repository holds the source code of `PsyOps.dll`. To play, use the Workshop: you do not need anything from here.
@@ -50,7 +50,7 @@ The DLL on the Workshop is the one this source gives. Its SHA-256:
 
 | Version | File | SHA-256 |
 |---|---|---|
-| none yet | | |
+| 1.0.0 | `PsyOps.dll` | `7834673b0b4d2d7a4a4611219a3ae97ca034c550f51709a6c348f89fe2e7bc36` |
 
 ## License
 

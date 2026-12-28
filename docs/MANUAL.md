@@ -2,7 +2,7 @@
 
 Loudspeakers for helicopters: click to play, right click to choose the song. And two surfers.
 
-**You need** Anchor Chain (or Keel) and a helicopter with loudspeakers: the UH-1H of *Charlie Don't Surf*, loadouts **Loudspeakers** and **Ride of the Valkyries**.
+**You need** Keel (or Anchor Chain) and a helicopter with loudspeakers: for example the UH-1H of *Charlie Don't Surf*, loadouts **Loudspeakers** and **Ride of the Valkyries**.
 
 ## The music
 
@@ -35,6 +35,10 @@ Helicopters with loudspeakers flown by the computer play by themselves near the 
 Only in the *Ride of the Valkyries* loadout. Over water, with a beach between 150 m and 3 miles away, click **Surfers**. The helicopter slows down, comes to 20 feet, and the two go in with their boards; then it is yours again. Click again before the jump to call it off.
 
 They paddle, catch a wave when there is one (sea state 1 or more) and ride the last one in. A new pair comes aboard when the helicopter lands. They are only seen: nobody shoots at them.
+
+## For mod makers
+
+A helicopter has loudspeakers when it carries a loadout named `PsyOps` or `ValkyrieRide`, or when a submodel named `Speakers` is shown. The surfers need the loadout `ValkyrieRide`.
 
 ## Settings
 

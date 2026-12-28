@@ -10,7 +10,7 @@ namespace PsyOps
     [BepInPlugin(Guid, Name, Version)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Guid = "com.silvio.seapower.psyops", Name = "PsyOps - Ride of the Valkyries", Version = "0.1.0";
+        public const string Guid = "com.silvio.seapower.psyops", Name = "PsyOps - Ride of the Valkyries", Version = "1.0.0";
 
         internal static ConfigEntry<bool> Enabled, Horns, FearOn, AiPlays;
         internal static ConfigEntry<float> Volume, LoudM, HeardM, FearRangeM, FearPower;
