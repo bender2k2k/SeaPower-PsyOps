@@ -9,6 +9,7 @@ Loudspeakers for helicopters: click to play, right click to choose the song. And
 Select the helicopter. Among its weapons there is **PsyOps**.
 
 - **Click:** the loudspeakers go on, or off. The song goes round without end, also while the game is paused.
+- **One song at a time:** all your helicopters play the same one. Choosing another changes it for all of them, and *off* silences them all.
 - **Right click:** the song. *Ride of the Valkyries* is the first; below are the last ones you chose, and **Choose song...**
 
 *Choose song...* opens a window:
@@ -17,7 +18,7 @@ Select the helicopter. Among its weapons there is **PsyOps**.
 - **From the web:** the address of a web radio or of an audio file (.m3u and .pls too). It plays from the helicopter.
 - **YouTube, Spotify and the like** play only in their own page: it opens in the Steam overlay's browser, and you press play there. That music does not come from the helicopter, but the enemy hears it all the same.
 
-The sound comes from the helicopter and fades with distance. Several helicopters with the same song play it together.
+The sound comes from the helicopter and fades with distance. With *All helicopters play*, in the right-click menu, the whole flight joins in.
 
 ## What it does to the enemy
 

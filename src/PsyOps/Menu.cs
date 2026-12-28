@@ -63,6 +63,7 @@ namespace PsyOps
             if (on) Item("Stop", () => Air.Stop(o));
             Item(Mark(Music.Ride, "Ride of the Valkyries"), () => Air.Play(o, Music.Ride));
             foreach (string s in (Plugin.Recent.Value ?? "").Split('|')) if (s.Length > 0) { string pick = s; Item(Mark(s, Music.Title(s)), () => Air.Play(o, pick)); }
+            if (Air.Flight().Count > 1) Item("All helicopters play", () => Air.PlayAll(o));
             Item("Choose song...", () => SongWindow.Open(o));
         }
 

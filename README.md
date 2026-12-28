@@ -50,7 +50,7 @@ The DLL on the Workshop is the one this source gives. Its SHA-256:
 
 | Version | File | SHA-256 |
 |---|---|---|
-| 1.0.0 | `PsyOps.dll` | `7834673b0b4d2d7a4a4611219a3ae97ca034c550f51709a6c348f89fe2e7bc36` |
+| 1.0.0 | `PsyOps.dll` | `4cd80d9be70a398d4922bb6dfff398b6a8d8d72102e70c0695373c1d6a992968` |
 
 ## License
 

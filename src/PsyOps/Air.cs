@@ -10,13 +10,14 @@ namespace PsyOps
     internal static class Air
     {
         static readonly Dictionary<ObjectBase, string> Chosen = new Dictionary<ObjectBase, string>(), On = new Dictionary<ObjectBase, string>();
-        static float _ai;
+        static float _ai; static string _mine = Music.Ride;
 
         public static IEnumerable<ObjectBase> Broadcasting => On.Keys;
         public static bool IsOn(ObjectBase o) => On.ContainsKey(o);
-        public static string Song(ObjectBase o) => Chosen.TryGetValue(o, out string s) ? s : Music.Ride;
+        /// <summary>The player's helicopters have one song between them: two at once are only noise.</summary>
+        public static string Song(ObjectBase o) => o.IsPlayerObject ? _mine : Chosen.TryGetValue(o, out string s) ? s : Music.Ride;
 
-        public static void Reset() { Chosen.Clear(); On.Clear(); Music.Reset(); }
+        public static void Reset() { Chosen.Clear(); On.Clear(); _mine = Music.Ride; Music.Reset(); }
 
         /// <summary>A part of the model that this loadout shows.</summary>
         public static bool Shows(ObjectBase o, string part)
@@ -33,19 +34,33 @@ namespace PsyOps
 
         public static void Toggle(ObjectBase o) { if (IsOn(o)) Stop(o); else Play(o, Song(o)); }
 
+        static List<ObjectBase> Mine() { var l = new List<ObjectBase>(); foreach (ObjectBase k in On.Keys) if (k != null && k.IsPlayerObject) l.Add(k); return l; }
+
+        /// <summary>The player's helicopters with loudspeakers, in flight.</summary>
+        public static List<ObjectBase> Flight()
+        {
+            var l = new List<ObjectBase>(); var om = Singleton<ObjectsManager>.InstanceExists() ? Singleton<ObjectsManager>.Instance : null; if (om == null) return l;
+            foreach (ObjectBase k in om._listOfAllUnits) if (k is Helicopter h && k.IsPlayerObject && h._isInFlight && U.Alive(k) && HasSpeakers(k)) l.Add(k);
+            return l;
+        }
+
+        /// <summary>The whole flight plays.</summary>
+        public static void PlayAll(ObjectBase o) { Play(o, Song(o)); foreach (ObjectBase k in Flight()) On[k] = _mine; Plugin.Log($"On: the whole flight, {Mine().Count} helicopters"); Menu.Dirty(); }
+
         public static void Stop(ObjectBase o)
         {
             if (!On.TryGetValue(o, out string s)) return;
-            On.Remove(o);
+            if (o.IsPlayerObject) foreach (ObjectBase k in Mine()) On.Remove(k); else On.Remove(o);      // off means silence, whoever was playing
+            Plugin.Log($"Off: {U.Name(o)}, {Music.Title(s)}");
             U.Alert(o, "PsyOps: loudspeakers off." + (Logic.Kind(s) == SongKind.Page && s != Music.Ride ? " The web page goes on until you close it." : ""));
             Menu.Dirty();
         }
 
         public static void Play(ObjectBase o, string song)
         {
-            Chosen[o] = song;
-            if (song != Music.Ride) Plugin.Recent.Value = string.Join("|", Logic.Remember(Plugin.Recent.Value, song, 6));
             bool page = song != Music.Ride && Logic.Kind(song) == SongKind.Page, already = page && On.ContainsValue(song);
+            if (o.IsPlayerObject) { _mine = song; foreach (ObjectBase k in Mine()) On[k] = song; } else Chosen[o] = song;      // the others change song with her
+            if (song != Music.Ride) Plugin.Recent.Value = string.Join("|", Logic.Remember(Plugin.Recent.Value, song, 6));
             On[o] = song;
             if (page && !already) OpenPage(song);
             U.Alert(o, "PsyOps: " + Music.Title(song) + (page ? " opened in the browser: press play there." : " on the loudspeakers."));
@@ -78,8 +93,8 @@ namespace PsyOps
             Music.Tick(On, Failed);
             foreach (var f in _failed)
             {
-                On.Remove(f.Key); U.Alert(f.Key, "PsyOps: " + Music.Title(Song(f.Key)) + ": " + f.Value + ".");
-                Chosen.Remove(f.Key); Menu.Dirty();
+                string s = On.TryGetValue(f.Key, out string k) ? k : Song(f.Key); On.Remove(f.Key); U.Alert(f.Key, "PsyOps: " + Music.Title(s) + ": " + f.Value + ".");
+                if (f.Key.IsPlayerObject) _mine = Music.Ride; else Chosen.Remove(f.Key); Menu.Dirty();
             }
             _failed.Clear();
         }
